@@ -59,11 +59,67 @@ The field mapping attribute can be applied to a number of different property typ
 - String
 
 ## Multilist Field Mapping 
+Atlas also supports mapping items selected in multilists (e.g. TreeList, Multilist field types - anything that stores a pipe separated list of IDs). The assumption is that all items selected in the multilist can be mapped to the same view model. 
+
+[[https://github.com/DeloitteDigitalAPAC/Atlas/blob/master/lib/images/multilist.png|alt=Multilist]]
+
+To apply this mapping, set the option on the FieldType parameter on the `[FieldMap]` attribute to `FieldType.Multi`. 
+
+    [FieldMap(FieldType.Multi)]
+    public IEnumerable<SampleItem> SampleItems { get; set; }
 
 # Item Property Mapping Attribute
+The item property mapping gives access to common metadata / properties on an item that are not fields. The following item properties are available to be mapped:
+- Item ID (can be mapped to string, ID or GUID fields on a view model)
+- Item URL 
+- Template ID (can be mapped to string, ID or GUID fields on a view model)
+- Template Name
+- Item Name 
+- Item Path
+
+    [ItemPropertyMap(ItemPropertyMappingType.ItemName)]
+    public string ItemName { get; set; }
+     
+    [ItemPropertyMap(ItemPropertyMappingType.ItemId)]
+    public ID ItemId { get; set; }
+    
+    [ItemPropertyMap(ItemPropertyMappingType.ItemUrl)]
+    public string ItemUrl { get; set; }
 
 # Children Mapping Attribute
+Atlas comes with support for basic child item mapping (basic because all children have to be of the same type and this should not be used to map items in the IA with a lot of children). This mapping supports a number of different ways to get the "children":
+- ChildrenMapType.Direct - children of the current item 
+- ChildrenMapType.Id - children of the item with the given ID
+- ChildrenMapType.Path - children of the item with the given Path
+- ChildrenMapType.Field - children of the item referred to in the given field (e.g. droptree / droplink field)
+- ChildrenMapType.Query - children of the item referred to in the given query
+
+Note: The child mapping is recursive. Do not use it for IA items (e.g. for navigation components). It could potentially try to map thousands of items. The intention of this attribute is for content modules where the children of the data source item are mapped (e.g. content authored featured links, accordion modules).
+
+    [ChildrenMap(ChildrenMapType.Direct)]
+    public IEnumerable<SampleItem> Children { get; set; }
+     
+    [ChildrenMap("{54D6DA31-8DFD-424E-B38F-2516D5C49962}", ChildrenMapType.Id)]
+    public IEnumerable<SampleItem> SampleItems { get; set; }
+    
+    [ChildrenMap("ConfigItem", ChildrenMapType.Field)]
+    public IEnumerable<SampleItem> ConfigItems { get; set; }
 
 # Rendering Parameter Mapping Attribute
+The rendering parameter mapping gives access to rendering parameters (mapped to strings, bool and int properties on a view model). Set up your rendering parameters in Sitecore (using the out of the box key/value or rendering parameter templates):
+
+[[https://github.com/DeloitteDigitalAPAC/Atlas/blob/master/lib/images/renderingparameters.png|alt=Rendering Parameters]]
+
+    [RenderingParameterMap("MyStringParameter")]
+    public string MyStringRenderingParameter { get; set; }
+ 
+    [RenderingParameterMap("MyBoolParameter")]
+    public bool MyBoolRenderingParameter { get; set; }
 
 # Dictionary Mapping Attribute
+The dictionary mapping gives access to the dictionary feature in Sitecore (mapped to strings on a view model). Set up your Dictionary entries Sitecore:
+
+[[https://github.com/DeloitteDigitalAPAC/Atlas/blob/master/lib/images/dictionary.png|alt=Dictionary]]
+
+    [DictionaryMap("global.copyright")]
+    public string Copyright { get; set; }
