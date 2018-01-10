@@ -1,7 +1,7 @@
 Welcome to the Atlas wiki! Browse each section on the right to understand how to enable and use the features of Atlas in your Sitecore implementation. 
 
 # What is Atlas?
-Atlas is lightweight a collection of tools and common functionality that underpins all of our recent enterprise Sitecore implementations at Deloitte Digital and also forms the basis of our own Deloitte Sitecore Platform.
+Atlas is a lightweight collection of tools and common functionality that underpins all of our recent enterprise Sitecore implementations at Deloitte Digital and also forms the basis of our own Deloitte Sitecore Platform.
 
 ## Cleaner code 
 The Sitecore item to C# class mapping capability included in Atlas allows for the creation of simple yet extensible view models. Conventions keep the code clean and readable. A fluid field rendering syntax make views easy to read and maintain whilst ensuring full Sitecore Experience Editor support.
